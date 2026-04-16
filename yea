@@ -1,0 +1,46 @@
+/* Base controller color (PS5 30th anniversary grey vibe) */
+.controller.xbox {
+  background: linear-gradient(145deg, #d6d6d6, #bfbfbf);
+  filter: contrast(1.1) brightness(0.95);
+}
+
+/* Add subtle shading for depth */
+.controller.xbox::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0,0,0,0.15), transparent 60%);
+  pointer-events: none;
+}
+
+/* CENTER LOGO */
+.controller.xbox::after {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  
+  background: url("https://ih1.redbubble.net/image.1320765111.2260/flat,750x1000,075,t.jpg") no-repeat center;
+  background-size: contain;
+
+  opacity: 0.9;
+  pointer-events: none;
+
+  /* subtle glow */
+  filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.6));
+}
+
+/* Darker sticks + buttons for contrast */
+.controller.xbox .stick,
+.controller.xbox .face,
+.controller.xbox .button {
+  filter: brightness(0.8) contrast(1.2);
+}
+
+/* Optional: make triggers darker */
+.controller.xbox .trigger {
+  filter: brightness(0.7);
+}
